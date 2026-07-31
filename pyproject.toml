@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aurelium-nexus"
+version = "0.1.0"
+description = "A secure, grounded, and observable enterprise AI platform built with Microsoft Azure and Microsoft Foundry."
+readme = "README.md"
+requires-python = ">=3.13"
+authors = [
+    { name = "David Aliyev" }
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pyright>=1.1.400",
+    "pytest>=8.4",
+    "pytest-cov>=6.2",
+    "ruff>=0.12",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = [
+    "-ra",
+    "--strict-markers"
+]
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+
+[tool.ruff.lint]
+select = [
+    "E",
+    "F",
+    "I",
+    "B",
+    "UP"
+]
+
+[tool.pyright]
+include = [
+    "src",
+    "tests"
+]
+pythonVersion = "3.13"
+typeCheckingMode = "standard"
